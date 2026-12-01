@@ -78,7 +78,7 @@ def test_capacity_waitlist_and_promotion(con):
     assert db.book_session(con, sid, a)[0] == "booked"
     assert db.book_session(con, sid, b)[0] == "booked"
     assert db.book_session(con, sid, c)[0] == "waitlist"
-    assert db.book_session(con, sid, a)[0] == "error"  # duplicate
+    assert db.book_session(con, sid, a)[0] == "error"
     assert db.cancel_booking(con, sid, a) == c
     assert one_row(con, "SELECT status FROM bookings WHERE session_id=? AND member_id=?", (sid, c))["status"] == "booked"
 
@@ -95,7 +95,7 @@ def test_partial_payment_flow(con):
     mid = make_member(con, 1)
     inv = db.create_invoice(con, mid, "Locker", 100)
     assert db.record_payment(con, inv, 40) == (True, "partial")
-    assert not db.record_payment(con, inv, 70)[0]  # more than due
+    assert not db.record_payment(con, inv, 70)[0]
     assert db.record_payment(con, inv, 60) == (True, "paid")
     assert db.member_balance(con, mid) == 0
 
@@ -115,7 +115,7 @@ def test_trainer_payroll(con):
 
 def test_roles_and_pages():
     cl = gym_app.app.test_client()
-    assert cl.get("/members").status_code == 302  # needs login
+    assert cl.get("/members").status_code == 302
     cl.post("/login", data={"email": "desk@ironpulse.gym", "password": "desk123"})
     assert cl.get("/members").status_code == 200
     assert cl.get("/reports").status_code == 403

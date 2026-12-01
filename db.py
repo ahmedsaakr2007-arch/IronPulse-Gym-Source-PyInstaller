@@ -8,7 +8,6 @@ from datetime import date, datetime, timedelta
 from typing import Any, Optional
 
 if getattr(sys, "frozen", False):
-    # Packaged exe (PyInstaller): keep the database next to the exe so it survives restarts.
     _RUN_DIR = os.path.dirname(sys.executable)
 else:
     _RUN_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -81,7 +80,6 @@ def log(con: sqlite3.Connection, text: str, kind: str = "info") -> None:
     con.execute("INSERT INTO activity(ts,text,kind) VALUES(?,?,?)", (now().isoformat(timespec="minutes"), text, kind))
 
 
-# ---------------------------------------------------------------- rules
 def membership_state(m: sqlite3.Row, on: Optional[str] = None) -> tuple[bool, str]:
     """Return (allowed, reason) for entering the gym."""
     on = on or today()
@@ -111,7 +109,6 @@ def check_in(con: sqlite3.Connection, member_id: int, method: str = "desk") -> t
             return True, "Already checked in a moment ago"
         if m["visits_left"] is not None:
             con.execute("UPDATE members SET visits_left=visits_left-1 WHERE id=?", (member_id,))
-        # auto-mark a booking that starts within 90 minutes as attended
         for b in q(con, """SELECT b.id, s.start FROM bookings b JOIN sessions s ON s.id=b.session_id
                            WHERE b.member_id=? AND b.status='booked' AND s.cancelled=0""", (member_id,)):
             st = datetime.fromisoformat(b["start"])

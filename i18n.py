@@ -4,7 +4,6 @@ from __future__ import annotations
 import re
 
 AR: dict[str, str] = {
-    # navigation and pages
     "Dashboard": "لوحة التحكم", "Members": "الأعضاء", "Classes": "الحصص", "Personal training": "التدريب الشخصي",
     "Check-in desk": "مكتب تسجيل الدخول", "Billing": "الفواتير والمدفوعات", "Leads": "العملاء المحتملون", "Plans": "الاشتراكات",
     "Trainers and payroll": "المدربون والرواتب", "Expenses": "المصروفات", "Reports": "التقارير", "Equipment": "المعدات",
@@ -21,7 +20,6 @@ AR: dict[str, str] = {
     "Your role (": "دورك (", "Back to dashboard": "العودة للوحة التحكم", "Back": "رجوع",
     "IronPulse Gym": "نادي أيرون بالس", "IronPulse Members": "أعضاء أيرون بالس", "IronPulse": "أيرون بالس",
     "Owner": "المالك", "Manager": "المدير", "Frontdesk": "الاستقبال", "Coach": "المدرب", "Front desk": "الاستقبال",
-    # dashboard
     "Active members": "الأعضاء النشطون", "Check-ins today": "تسجيلات الدخول اليوم", "Collected this month": "المحصّل هذا الشهر",
     "Balance due": "الرصيد المستحق", "Expiring within 7 days": "تنتهي خلال 7 أيام", "Nobody is about to expire.": "لا أحد على وشك الانتهاء.",
     "Live activity": "النشاط المباشر", "Today's classes": "حصص اليوم", "No classes today.": "لا توجد حصص اليوم.",
@@ -29,7 +27,6 @@ AR: dict[str, str] = {
     "Revenue collected (EGP, 6 months)": "الإيرادات المحصّلة (جنيه، 6 أشهر)", "New members per month": "الأعضاء الجدد شهريًا",
     "people trained in the last 90 minutes": "أشخاص تدربوا في آخر 90 دقيقة", "Hi": "أهلاً", "Active:": "النشطون:",
     "Unpaid (": "غير مدفوعة (", "invoices)": "فواتير)", "bar chart": "رسم بياني",
-    # members
     "+ New member": "+ عضو جديد", "New member": "عضو جديد", "Add a member": "إضافة عضو", "Create member": "إنشاء عضو",
     "Search members": "ابحث في الأعضاء", "Search name, code, phone, email": "ابحث بالاسم أو الكود أو الهاتف أو البريد",
     "Status filter": "تصفية الحالة", "Filter": "تصفية", "Full name *": "الاسم الكامل *", "Gender": "النوع", "Male": "ذكر", "Female": "أنثى",
@@ -53,7 +50,6 @@ AR: dict[str, str] = {
     "Active": "نشط", "Expired": "منتهي", "Frozen": "مجمّد", "Suspended": "موقوف", "Cancelled": "ملغي", "Overdue": "متأخر", "Paid": "مدفوع",
     "Denied": "مرفوض", "Access OK": "الدخول مسموح", "Can enter": "يمكنه الدخول", "Can open": "يمكنه الفتح", "Needs service": "يحتاج صيانة",
     "Serviced / OK": "تمت الصيانة / سليم", "Out of order": "عطلان", "Today": "اليوم", "Hi,": "أهلاً،",
-    # classes
     "Class schedule": "جدول الحصص", "Schedule a class": "جدولة حصة", "Add to schedule": "إضافة للجدول", "Repeat weekly (times)": "تكرار أسبوعي (مرات)",
     "Class": "الحصة", "Room": "القاعة", "Roster": "قائمة الحضور", "Mark attended": "تسجيل الحضور", "No-show": "لم يحضر", "Cancel class": "إلغاء الحصة",
     "Cancel the whole class": "إلغاء الحصة بالكامل", "Cancel this class for everyone?": "هل تريد إلغاء هذه الحصة للجميع؟", "Week of": "أسبوع",
@@ -70,27 +66,23 @@ AR: dict[str, str] = {
     "Flowing yoga with breath work.": "يوجا انسيابية مع تمارين التنفس.", "High intensity intervals, 45 minutes.": "فترات عالية الشدة، 45 دقيقة.",
     "Indoor cycling to music.": "سباق دراجات داخلي على الموسيقى.", "Pads, bag work and footwork.": "تمرين على الوسادات والكيس وحركة القدمين.",
     "Stretching and recovery.": "إطالة واستشفاء.",
-    # check-in
     "Check in": "تسجيل دخول", "Check-in": "تسجيل الدخول", "Scan a member card or type the code (GM1001) or the 4-digit PIN. Expired, frozen or empty passes are refused.":
         "امسح بطاقة العضو أو اكتب الكود (GM1001) أو الرقم السري المكوّن من 4 أرقام. الاشتراكات المنتهية أو المجمّدة أو الفارغة تُرفض.",
     "Scan at the front desk or type the code at the kiosk. PIN": "امسح عند الاستقبال أو اكتب الكود عند الجهاز. الرقم السري",
     "Membership suspended": "العضوية موقوفة", "No active plan": "لا يوجد اشتراك نشط", "No visits left on the pass": "لا توجد زيارات متبقية في الكارت",
     "Member not found": "العضو غير موجود", "Already checked in a moment ago": "سجّل دخوله منذ لحظات", "No member with that code or PIN": "لا يوجد عضو بهذا الكود أو الرقم السري",
     "Wrong member code or PIN": "كود العضو أو الرقم السري غير صحيح", "Plan expired": "انتهى الاشتراك",
-    # billing
     "Invoices": "الفواتير", "Invoice": "فاتورة", "New invoice": "فاتورة جديدة", "Create invoice": "إنشاء فاتورة", "Issued": "تاريخ الإصدار",
     "Billed": "المفوتَر", "Balance": "الرصيد", "Pay": "دفع", "Paid now": "المدفوع الآن", "Payment": "دفعة", "Payment method": "طريقة الدفع",
     "Locker rental, protein shake…": "إيجار خزانة، بروتين شيك…", "Ends": "ينتهي", "· due": "· مستحق", "· collected": "· محصّل", "· outstanding": "· متبقي",
     "cash": "نقدًا", "card": "بطاقة", "transfer": "تحويل", "wallet": "محفظة إلكترونية", "check": "شيك", "Membership": "العضوية", "membership": "عضوية",
     "Total": "الإجمالي", "Due": "المستحق", "Due date": "تاريخ الاستحقاق", "Number": "الرقم",
-    # leads
     "Leads pipeline": "مسار العملاء المحتملين", "Add lead": "إضافة عميل محتمل", "Lead funnel:": "قمع العملاء:", "prospects": "عملاء محتملون",
     "Best sources": "أفضل المصادر", "Make member + free trial": "تحويل لعضو + تجربة مجانية", "New": "جديد", "Contacted": "تم التواصل", "Trial booked": "حُجزت تجربة",
     "Joined": "انضم", "Lost": "خسرناه", "Instagram": "إنستجرام", "Walk-in": "زيارة مباشرة", "Friend referral": "ترشيح من صديق",
     "Website form": "نموذج الموقع", "Facebook": "فيسبوك", "Flyer": "منشور ورقي", "Google search": "بحث جوجل", "Assigned": "المسؤول", "Other": "أخرى",
     "Asked about annual price": "سأل عن سعر الاشتراك السنوي", "Wants evening classes": "يريد حصصًا مسائية", "Coming with a friend": "سيأتي مع صديق",
     "Needs a women-only hour": "تحتاج ساعة للسيدات فقط", "· joined": "· انضم",
-    # plans
     "Membership plans": "اشتراكات العضوية", "Add a plan": "إضافة اشتراك", "Add plan": "إضافة اشتراك", "Active plans": "الاشتراكات النشطة",
     "Recurring, punch cards, drop-ins and free trials.": "اشتراكات متجددة وكروت زيارات وزيارات يومية وتجارب مجانية.",
     "Monthly Standard": "الشهري العادي", "Quarterly Plus": "ربع سنوي بلس", "Annual Elite": "السنوي المميز", "10-Visit Punch Card": "كارت 10 زيارات",
@@ -100,14 +92,12 @@ AR: dict[str, str] = {
     "Ten visits, valid for 4 months.": "عشر زيارات صالحة لمدة 4 أشهر.", "One-off visit for travelers and first-timers.": "زيارة لمرة واحدة للمسافرين وأول مرة.",
     "Free week to try the gym.": "أسبوع مجاني لتجربة الجيم.", "recurring": "متجدد", "punchcard": "كارت زيارات", "dropin": "زيارة يومية", "trial": "تجربة",
     "days": "يوم", "visits": "زيارات", "Visits": "الزيارات",
-    # trainers / payroll
     "Trainers": "المدربون", "Pay for": "راتب", "Total payroll:": "إجمالي الرواتب:", "Pay = classes taught x class rate + personal sessions x PT rate":
         "الراتب = الحصص المُدرَّسة × سعر الحصة + الجلسات الشخصية × سعر الجلسة",
     "Strength and powerlifting": "القوة ورفع الأثقال", "Yoga and mobility": "اليوجا والمرونة", "HIIT and conditioning": "HIIT واللياقة",
     "Cycling and cardio": "الدراجات والكارديو", "Boxing and MMA": "الملاكمة وفنون القتال", "Ten years coaching strength athletes.": "عشر سنوات في تدريب لاعبي القوة.",
     "RYT-500 yoga teacher.": "مدرّبة يوجا معتمدة RYT-500.", "Former national sprinter.": "عدّاء سابق في المنتخب الوطني.",
     "Spin instructor and nutrition coach.": "مدربة سبين ومدربة تغذية.", "Amateur boxing champion.": "بطل ملاكمة هواة.",
-    # expenses / reports / equipment
     "Expenses (EGP)": "المصروفات (جنيه)", "Record expense": "تسجيل مصروف", "This month by category": "هذا الشهر حسب الفئة", "Profit by month": "الربح شهريًا",
     "Retention:": "نسبة الاستمرار:", "Busy hours (check-ins, last 90 days)": "ساعات الذروة (تسجيلات الدخول، آخر 90 يوم)", "Rent": "الإيجار", "Electricity": "الكهرباء",
     "Salaries": "الرواتب", "Cleaning": "النظافة", "Marketing": "التسويق", "Maintenance": "الصيانة", "Machine": "الجهاز", "Last service": "آخر صيانة",
@@ -115,13 +105,11 @@ AR: dict[str, str] = {
     "Treadmill": "جهاز مشي", "Rowing Machine": "جهاز تجديف", "Power Rack": "راك القوة", "Cable Crossover": "كابل كروس", "Leg Press": "ضغط الأرجل",
     "Spin Bike Set": "مجموعة دراجات سبين", "Dumbbell Rack": "رف دمبل", "Heavy Bag Set": "مجموعة أكياس الملاكمة", "Smith Machine": "جهاز سميث",
     "ok": "سليم", "repair": "قيد الإصلاح", "service": "صيانة", "Monthly": "شهري",
-    # news
     "Club news": "أخبار النادي", "All news": "كل الأخبار", "Post to members": "نشر للأعضاء", "Ramadan opening hours": "مواعيد العمل في رمضان",
     "Gym opens 9 PM to 3 AM during Ramadan.": "يفتح الجيم من 9 مساءً حتى 3 فجرًا في رمضان.", "New Boxing Basics class": "حصة أساسيات الملاكمة الجديدة",
     "Starts Tuesday 18:30 with Coach Omar.": "تبدأ الثلاثاء 18:30 مع الكابتن عمر.", "Locker clean-up": "تنظيف الخزائن",
     "Please empty day lockers by Friday.": "برجاء إخلاء الخزائن اليومية قبل الجمعة.", "Demo members": "أعضاء تجريبيون", "My gym": "ناديّ",
     "Staff and roles": "الموظفون والصلاحيات", "Equipment status": "حالة المعدات", "Demo data loaded": "تم تحميل البيانات التجريبية",
-    # flashes
     "Name is required": "الاسم مطلوب", "Plan updated and invoice created": "تم تحديث الاشتراك وإنشاء الفاتورة", "Membership unfrozen": "تم إلغاء تجميد العضوية",
     "Member suspended": "تم إيقاف العضو", "Member reinstated": "تمت إعادة تفعيل العضو", "Waiver signed and stored": "تم توقيع الإقرار وحفظه",
     "Measurements saved": "تم حفظ القياسات", "Enter a valid weight": "أدخل وزنًا صحيحًا", "Notes saved": "تم حفظ الملاحظات", "Plan added": "تمت إضافة الاشتراك",
@@ -135,7 +123,6 @@ AR: dict[str, str] = {
     "Announcement posted to the member portal": "تم نشر الإعلان في بوابة الأعضاء", "Not found": "غير موجود", "This class was cancelled": "تم إلغاء هذه الحصة",
     "This class already started": "بدأت هذه الحصة بالفعل", "Class is full, added to the waitlist": "الحصة ممتلئة، تمت إضافتك لقائمة الانتظار",
     "Amount must be positive": "يجب أن يكون المبلغ موجبًا", "Invoice not found": "الفاتورة غير موجودة", "Already booked": "محجوز بالفعل", "Already waitlist": "في قائمة الانتظار بالفعل",
-    # raw values
     "done": "تم", "cancelled": "ملغي", "noshow": "لم يحضر", "pay": "دفع", "joined": "انضم", "unfreeze": "إلغاء التجميد", "freeze": "تجميد",
     "reinstate": "إعادة تفعيل", "renew": "تجديد", "convert": "تحويل", "measure": "قياس", "info": "معلومة", "payment": "دفعة", "booking": "حجز",
     "members": "أعضاء", "active members": "أعضاء نشطون", "by": "بواسطة", "of": "من", "kg": "كجم", "cm": "سم", "Language": "اللغة",
@@ -167,7 +154,6 @@ NAMES = {
     "Hegazy": "حجازي", "Anwar": "أنور", "Lotfy": "لطفي", "Abdel": "عبد", "Reda": "رضا", "Elsayed": "السيد", "Fouad": "فؤاد", "Tawfik": "توفيق", "Sakr": "صقر",
 }
 _NAME_RE = re.compile(r"(?<![A-Za-z@.])(" + "|".join(NAMES) + r")(?![A-Za-z@.])")
-# Patterns for sentences that carry numbers or names.
 PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"Member (.+?) created \((.+?)\)"), r"تم إنشاء العضو \1 (\2)"),
     (re.compile(r"Membership frozen until (\S+)"), r"تم تجميد العضوية حتى \1"),

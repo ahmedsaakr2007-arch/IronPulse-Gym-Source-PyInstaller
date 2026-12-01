@@ -31,7 +31,6 @@ NAV = [("dashboard", "Dashboard", "/"), ("members", "Members", "/members"), ("sc
 STAGES = [("new", "New"), ("contacted", "Contacted"), ("trial", "Trial booked"), ("won", "Joined"), ("lost", "Lost")]
 
 if getattr(sys, "frozen", False):
-    # Packaged exe (PyInstaller): templates and static files live in its temp folder.
     app = Flask(__name__, template_folder=os.path.join(getattr(sys, "_MEIPASS"), "templates"),
                 static_folder=os.path.join(getattr(sys, "_MEIPASS"), "static"))
 else:
@@ -131,7 +130,6 @@ def init_app() -> None:
     con.close()
 
 
-# ---------------------------------------------------------------- auth
 @app.route("/login", methods=["GET", "POST"])
 def login() -> Any:
     if request.method == "POST":
@@ -151,7 +149,6 @@ def logout() -> Any:
     return redirect(url_for("login"))
 
 
-# ---------------------------------------------------------------- dashboard
 def month_start(offset: int = 0) -> date:
     d = date.today().replace(day=1)
     for _ in range(abs(offset)):
@@ -195,7 +192,6 @@ def dashboard() -> Any:
                            inside=inside["c"] if inside else 0, busy=busy)
 
 
-# ---------------------------------------------------------------- members
 @app.route("/members")
 @need("members")
 def members() -> Any:
@@ -320,7 +316,6 @@ def member_card(mid: int) -> Any:
     return render_template("card.html", m=m)
 
 
-# ---------------------------------------------------------------- plans
 @app.route("/plans", methods=["GET", "POST"])
 @need("plans")
 def plans() -> Any:
@@ -349,7 +344,6 @@ def plan_toggle(pid: int) -> Any:
     return redirect(url_for("plans"))
 
 
-# ---------------------------------------------------------------- schedule
 @app.route("/schedule")
 @need("schedule")
 def schedule() -> Any:
@@ -426,7 +420,6 @@ def session_view(sid: int) -> Any:
                            past=datetime.fromisoformat(s["start"]) < db.now())
 
 
-# ---------------------------------------------------------------- appointments
 @app.route("/appointments", methods=["GET", "POST"])
 @need("appointments")
 def appointments() -> Any:
@@ -462,7 +455,6 @@ def appointments() -> Any:
                            trainers=db.q(con, "SELECT * FROM trainers"), now=db.now().isoformat(timespec="minutes"))
 
 
-# ---------------------------------------------------------------- check-in
 @app.route("/checkin", methods=["GET", "POST"])
 @need("checkin")
 def checkin() -> Any:
@@ -481,7 +473,6 @@ def checkin() -> Any:
     return render_template("checkin.html", result=result, recent=recent)
 
 
-# ---------------------------------------------------------------- billing
 @app.route("/billing", methods=["GET", "POST"])
 @need("billing")
 def billing() -> Any:
@@ -525,7 +516,6 @@ def invoice(iid: int) -> Any:
     return render_template("invoice.html", i=i, pays=db.q(con, "SELECT * FROM payments WHERE invoice_id=? ORDER BY ts", (iid,)))
 
 
-# ---------------------------------------------------------------- leads
 @app.route("/leads", methods=["GET", "POST"])
 @need("leads")
 def leads() -> Any:
@@ -561,7 +551,6 @@ def leads() -> Any:
     return render_template("leads.html", cols=cols, src=src, total=len(rows))
 
 
-# ---------------------------------------------------------------- trainers, expenses
 @app.route("/trainers")
 @need("trainers")
 def trainers() -> Any:
@@ -590,7 +579,6 @@ def expenses() -> Any:
     return render_template("expenses.html", rows=rows, by_cat=by_cat)
 
 
-# ---------------------------------------------------------------- reports
 @app.route("/reports")
 @need("reports")
 def reports() -> Any:
@@ -623,7 +611,6 @@ def reports() -> Any:
                            funnel={r["stage"]: r["c"] for r in funnel}, noshow=noshow)
 
 
-# ---------------------------------------------------------------- equipment, news, staff
 @app.route("/equipment", methods=["GET", "POST"])
 @need("equipment")
 def equipment() -> Any:
@@ -659,7 +646,6 @@ def staff() -> Any:
     return render_template("staff.html", rows=db.q(get_db(), "SELECT * FROM staff ORDER BY id"))
 
 
-# ---------------------------------------------------------------- member portal
 @app.route("/portal", methods=["GET", "POST"])
 def portal_login() -> Any:
     if request.method == "POST":
