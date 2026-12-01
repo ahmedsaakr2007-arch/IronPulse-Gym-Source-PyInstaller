@@ -1,0 +1,11 @@
+{% extends "plain.html" %}{% block title %}Staff sign in{% endblock %}{% block body %}
+<div style="display:flex;min-height:100vh"><div class="login"><div class="brand" style="padding-left:0"><b>IP</b> IronPulse Gym</div>
+<div class="card"><h1>Staff sign in</h1><p class="muted">Run the club: members, classes, billing and reports.</p>
+<form method="post"><div class="f" style="grid-template-columns:1fr"><div><label for="email">Username</label><input id="email" name="email" type="text" autocomplete="username" required autofocus></div>
+<div><label for="password">Password</label><input id="password" name="password" type="password" required></div><button>Sign in</button></div></form></div>
+<div class="card"><h3>Demo accounts (click to fill)</h3><div class="demo">
+<button type="button" data-fill="gym|4321">Owner · sees everything</button>
+<button type="button" data-fill="manager@ironpulse.gym|manager123">Manager · no staff admin</button>
+<button type="button" data-fill="desk@ironpulse.gym|desk123">Front desk · no reports or payroll</button>
+<button type="button" data-fill="coach@ironpulse.gym|coach123">Coach · classes and members</button></div>
+<p class="small muted">Members sign in at <a href="/portal">/portal</a>.</p></div></div></div>{% endblock %}

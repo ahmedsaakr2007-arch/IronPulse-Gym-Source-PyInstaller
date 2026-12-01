@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Personal training{% endblock %}{% block body %}<h1>Personal training</h1>
+<form method="post" class="card"><input type="hidden" name="action" value="book"><h2>Book a session</h2><div class="f">
+<div><label>Member</label><select name="member_id">{% for m in members %}<option value="{{m.id}}">{{m.name}} ({{m.code}})</option>{% endfor %}</select></div>
+<div><label>Coach</label><select name="trainer_id">{% for t in trainers %}<option value="{{t.id}}">{{t.name}} · {{t.pt_rate|money}}</option>{% endfor %}</select></div>
+<div><label>Date</label><input type="date" name="date" value="{{today}}" required></div><div><label>Time</label><input type="time" name="time" value="17:00" required></div>
+<div><label>Minutes</label><input type="number" name="duration" value="60" min="15" step="15"></div><div><label>Focus</label><input name="notes"></div></div><button style="margin-top:.8rem">Book</button></form>
+<div class="card tw"><table><tr><th>When</th><th>Member</th><th>Coach</th><th>Focus</th><th>Status</th><th></th></tr>{% for a in rows %}<tr><td>{{a.start|dt}}</td><td><a href="/members/{{a.member_id}}">{{a.mname}}</a></td>
+<td><span class="dot" style="background:{{a.color}}"></span>{{a.tname}}</td><td>{{a.notes}}</td><td><span class="tag {{'ok' if a.status=='done' else ('warn' if a.status=='booked' else 'bad')}}">{{a.status}}</span></td>
+<td class="right">{% if a.status=='booked' %}<form method="post" class="row" style="justify-content:flex-end"><input type="hidden" name="id" value="{{a.id}}"><button name="action" value="done" class="sm">Done</button><button name="action" value="noshow" class="sm ghost">No-show</button><button name="action" value="cancelled" class="sm danger">Cancel</button></form>{% endif %}</td></tr>{% endfor %}</table></div>{% endblock %}

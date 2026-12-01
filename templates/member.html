@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% from "_m.html" import initials, bars %}{% block title %}{{m.name}}{% endblock %}{% block body %}
+<div class="top"><div class="row"><span class="avatar big">{{ initials(m.name) }}</span><div><h1>{{m.name}}</h1>
+<div class="muted">{{m.code}} · PIN {{m.pin}} · joined {{m.joined|dt}}</div>
+<div style="margin-top:.4rem">{% if ok %}<span class="tag ok">Can enter</span>{% else %}<span class="tag bad">{{reason}}</span>{% endif %}
+{% if m.waiver_signed %}<span class="tag mut">Waiver {{m.waiver_signed|dt}}</span>{% else %}<span class="tag warn">No waiver</span>{% endif %}</div></div></div>
+<div class="row"><a class="btn ghost" target="_blank" href="/members/{{m.id}}/card">ID card</a>
+<form method="post" class="row"><input type="hidden" name="action" value="check"><a class="btn" href="/checkin">Check-in desk</a></form></div></div>
+<div class="grid g4"><div class="kpi"><div class="v">{{m.pname or '—'}}</div><div class="l">Plan · ends {{m.end_date|dt}}</div></div>
+<div class="kpi g"><div class="v">{{visits30.c}}</div><div class="l">Visits in 30 days</div></div>
+<div class="kpi o"><div class="v">{{ m.visits_left if m.visits_left is not none else '∞' }}</div><div class="l">Visits left</div></div>
+<div class="kpi r"><div class="v">{{bal|money}}</div><div class="l">Balance due</div></div></div>
+<div class="grid g2" style="margin-top:1rem"><div class="card"><h2>Membership actions</h2>
+<form method="post" class="f"><input type="hidden" name="action" value="renew"><div><label>Plan</label><select name="plan_id">{% for p in plans %}<option value="{{p.id}}" {{'selected' if p.id==m.plan_id}}>{{p.name}} · {{p.price|money}}</option>{% endfor %}</select></div>
+<div><label>Method</label><select name="method"><option>cash</option><option>card</option><option>transfer</option><option>wallet</option></select></div>
+<div><label style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" name="paid" checked style="width:auto"> Paid now</label><button style="margin-top:.4rem">Renew or change plan</button></div></form><hr style="border-color:var(--line)">
+<div class="row">{% if m.frozen_until and m.frozen_until>=today %}<form method="post"><input type="hidden" name="action" value="unfreeze"><button class="ghost">Unfreeze (frozen to {{m.frozen_until|dt}})</button></form>
+{% else %}<form method="post" class="row"><input type="hidden" name="action" value="freeze"><input name="days" type="number" min="1" max="90" value="14" style="width:90px" aria-label="Freeze days"><button class="ghost">Freeze days</button></form>{% endif %}
+{% if m.status=='banned' %}<form method="post"><input type="hidden" name="action" value="reinstate"><button class="ghost">Reinstate</button></form>
+{% else %}<form method="post"><input type="hidden" name="action" value="ban"><button class="danger" data-confirm="Suspend this member?">Suspend</button></form>{% endif %}
+{% if not m.waiver_signed %}<form method="post"><input type="hidden" name="action" value="waiver"><button>Sign waiver</button></form>{% endif %}</div></div>
+<div class="card"><h2>Profile</h2><table><tr><td class="muted">Phone</td><td>{{m.phone}}</td></tr><tr><td class="muted">Email</td><td>{{m.email}}</td></tr><tr><td class="muted">Birthday</td><td>{{m.dob|dt}}</td></tr><tr><td class="muted">Emergency</td><td>{{m.emergency}}</td></tr></table>
+<form method="post"><input type="hidden" name="action" value="note"><label>Coach notes</label><textarea name="notes" rows="2" style="width:100%">{{m.notes}}</textarea><button class="sm" style="margin-top:.4rem">Save notes</button></form></div></div>
+<div class="grid g2"><div class="card"><h2>Body progress</h2>{% if meas %}{{ bars(meas|map(attribute='weight')|list, meas|map(attribute='date')|map('dt')|list, fmt='{:.1f}') }}
+<table><tr><th>Date</th><th>Weight</th><th>Body fat</th><th>Waist</th></tr>{% for x in meas|reverse %}<tr><td>{{x.date|dt}}</td><td>{{x.weight}} kg</td><td>{{x.body_fat}}%</td><td>{{x.waist}} cm</td></tr>{% endfor %}</table>{% else %}<p class="muted">No measurements yet.</p>{% endif %}
+<form method="post" class="row" style="margin-top:.6rem"><input type="hidden" name="action" value="measure"><input name="weight" placeholder="Weight kg" size="9" required><input name="body_fat" placeholder="Fat %" size="6"><input name="waist" placeholder="Waist" size="6"><input name="chest" placeholder="Chest" size="6"><button class="sm">Add</button></form></div>
+<div class="card"><h2>Recent visits</h2><table>{% for c in checkins %}<tr><td>{{c.ts|dt}}</td><td>{{c.method}}</td><td>{% if c.result=='ok' %}<span class="tag ok">In</span>{% else %}<span class="tag bad">{{c.reason}}</span>{% endif %}</td></tr>{% endfor %}</table></div></div>
+<div class="grid g2"><div class="card"><h2>Classes and training</h2><table>{% for b in bookings %}<tr><td><span class="dot" style="background:{{b.color}}"></span><a href="/sessions/{{b.sid}}">{{b.cname}}</a></td><td>{{b.start|dt}}</td><td><span class="tag {{'ok' if b.status in ('attended','booked') else 'warn'}}">{{b.status}}</span></td></tr>{% endfor %}
+{% for a in appts %}<tr><td>PT with {{a.tname}}</td><td>{{a.start|dt}}</td><td><span class="tag mut">{{a.status}}</span></td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Invoices</h2><table>{% for i in invoices %}<tr><td><a href="/invoice/{{i.id}}">{{i.number}}</a></td><td>{{i.description}}</td><td>{{i.amount|money}}</td><td><span class="tag {{'ok' if i.status=='paid' else 'warn'}}">{{i.status}}</span></td></tr>{% endfor %}</table></div></div>{% endblock %}

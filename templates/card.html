@@ -1,0 +1,3 @@
+{% extends "plain.html" %}{% block body %}<div class="card-id"><div class="brand" style="padding:0 0 .8rem"><b>IP</b> IronPulse Gym</div><h1>{{m.name}}</h1><div class="muted">{{m.pname or 'No plan'}} · valid until {{m.end_date|dt}}</div>
+<div class="code">{{m.code}}</div><div class="stripes"></div><p class="small muted">Scan at the front desk or type the code at the kiosk. PIN {{m.pin}}.</p></div>
+<p style="text-align:center" class="noprint"><button onclick="print()">Print card</button></p>{% endblock %}

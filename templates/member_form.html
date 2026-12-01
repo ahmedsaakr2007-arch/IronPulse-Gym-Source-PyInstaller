@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}New member{% endblock %}{% block body %}
+<h1>New member</h1><form method="post" class="card"><div class="f">
+<div><label for="name">Full name *</label><input id="name" name="name" required></div><div><label>Phone</label><input name="phone"></div>
+<div><label>Email</label><input name="email" type="email"></div><div><label>Date of birth</label><input name="dob" type="date"></div>
+<div><label>Gender</label><select name="gender"><option>Male</option><option>Female</option></select></div><div><label>Emergency contact</label><input name="emergency"></div>
+<div><label>Starting plan</label><select name="plan_id"><option value="">No plan yet</option>{% for p in plans %}<option value="{{p.id}}">{{p.name}} · {{p.price|money}}</option>{% endfor %}</select></div>
+<div><label>Payment method</label><select name="method"><option>cash</option><option>card</option><option>transfer</option><option>wallet</option></select></div>
+<div style="grid-column:1/-1"><label>Notes</label><textarea name="notes" rows="2"></textarea></div></div>
+<p><label style="display:inline"><input type="checkbox" name="paid" checked> Mark first invoice as paid</label> &nbsp; <label style="display:inline"><input type="checkbox" name="waiver" checked> Liability waiver signed</label></p>
+<button>Create member</button> <a class="btn ghost" href="/members">Cancel</a></form>{% endblock %}

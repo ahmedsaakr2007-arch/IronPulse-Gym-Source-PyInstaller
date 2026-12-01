@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "_m.html" import bars %}{% block title %}Reports{% endblock %}{% block body %}<h1>Reports</h1>
+<div class="grid g2"><div class="card"><h2>Revenue collected (EGP, 6 months)</h2>{{ bars(rev, labels, w=420) }}</div><div class="card"><h2>Expenses (EGP)</h2>{{ bars(exp, labels, color='#fb923c', w=420) }}</div>
+<div class="card"><h2>New members per month</h2>{{ bars(newm, labels, color='#4ade80', w=420) }}</div>
+<div class="card"><h2>Profit by month</h2><table>{% for i in range(labels|length) %}<tr><td>{{labels[i]}}</td><td>{{rev[i]|money}} − {{exp[i]|money}}</td><td class="right"><span class="tag {{'ok' if rev[i]-exp[i]>=0 else 'bad'}}">{{(rev[i]-exp[i])|money}}</span></td></tr>{% endfor %}</table></div></div>
+<div class="card tw"><h2>Busy hours (check-ins, last 90 days)</h2><table class="heat"><tr><th></th>{% for h in range(6,23) %}<th>{{h}}</th>{% endfor %}</tr>
+{% for d in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] %}{% set row = heat[loop.index0] %}<tr><th>{{d}}</th>{% for v in row %}{% set a = 0.15 + 0.85 * v / hmax %}<td title="{{v}}" style="background:rgba(250,204,21,{{a}});color:{{ '#111' if a>0.55 else '#f8f8f6' }}">{{v}}</td>{% endfor %}</tr>{% endfor %}</table></div>
+<div class="grid g3"><div class="card"><h2>Active plans</h2><table>{% for p in mix %}<tr><td><span class="dot" style="background:{{p.color}}"></span>{{p.name}}</td><td class="right">{{p.c}}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Most attended classes</h2><table>{% for c in top %}<tr><td><span class="dot" style="background:{{c.color}}"></span>{{c.name}}</td><td class="right">{{c.c}}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Health</h2><p>Active: <b>{{st.a}}</b> of {{st.t}} members<br>Retention: <b>{{ (100*st.a/st.t)|round|int }}%</b></p><p>Class no-show rate: <b>{{ (100*(noshow.n or 0)/(noshow.t or 1))|round|int }}%</b></p>
+<p class="muted">Lead funnel: {% for k,l in STAGES %}{{l}} {{funnel.get(k,0)}}{{ ' · ' if not loop.last }}{% endfor %}</p></div></div>{% endblock %}

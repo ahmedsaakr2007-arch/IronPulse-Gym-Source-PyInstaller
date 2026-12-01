@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}{{i.number}}{% endblock %}{% block body %}<div class="card invoice"><div class="row"><div class="brand grow" style="padding:0"><b>IP</b> IronPulse Gym</div><div class="right"><h1>{{i.number}}</h1><span class="tag {{'ok' if i.status=='paid' else 'warn'}}">{{i.status}}</span></div></div>
+<p><b>{{i.mname}}</b> ({{i.code}})<br><span class="muted">{{i.email}} {{i.phone}}</span></p><table><tr><th>Description</th><th class="right">Amount</th></tr><tr><td>{{i.description}}</td><td class="right">{{i.amount|money}}</td></tr>
+<tr><td class="right">Paid</td><td class="right">{{i.paid|money}}</td></tr><tr><td class="right"><b>Balance</b></td><td class="right"><b>{{(i.amount-i.paid)|money}}</b></td></tr></table>
+<p class="muted">Issued {{i.issued|dt}} · due {{i.due|dt}}</p>{% for p in pays %}<div class="small muted">Payment {{p.amount|money}} by {{p.method}} on {{p.ts|dt}}</div>{% endfor %}
+<p class="noprint" style="margin-top:1rem"><button onclick="print()">Print</button> <a class="btn ghost" href="/billing">Back</a></p></div>{% endblock %}

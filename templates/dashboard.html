@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "_m.html" import bars %}{% block title %}Dashboard{% endblock %}{% block body %}
+<div class="top"><div><h1>Dashboard</h1><div class="muted">{{ today|dt }} · {{ inside }} people trained in the last 90 minutes</div></div>
+<div class="row"><a class="btn" href="/checkin">Check-in desk</a><a class="btn ghost" href="/members/new">+ New member</a></div></div>
+<div class="grid g4">
+<div class="kpi"><div class="v">{{k.active}}</div><div class="l">Active members</div></div>
+<div class="kpi g"><div class="v">{{k.today}}</div><div class="l">Check-ins today</div></div>
+<div class="kpi o"><div class="v">{{k.revenue|money}}</div><div class="l">Collected this month</div></div>
+<div class="kpi r"><div class="v">{{k.due|money}}</div><div class="l">Unpaid ({{k.due_n}} invoices)</div></div></div>
+<div class="grid g2" style="margin-top:1rem">
+<div class="card"><h2>Check-ins, last 14 days</h2>{{ bars(days|map(attribute=1)|list, days|map(attribute=0)|list, w=560) }}</div>
+<div class="card"><h2>Today's classes</h2>{% if not classes %}<p class="muted">No classes today.</p>{% endif %}
+<table>{% for c in classes %}<tr><td><span class="dot" style="background:{{c.s.color}}"></span><a href="/sessions/{{c.s.id}}">{{c.s.cname}}</a><div class="small muted">{{c.s.tname}} · {{c.s.room}}</div></td>
+<td>{{c.s.start|hm}}</td><td class="right"><b>{{c.n}}</b>/{{c.s.capacity}}</td></tr>{% endfor %}</table></div></div>
+<div class="grid g3">
+<div class="card"><h2>Expiring within 7 days</h2>{% if not expiring %}<p class="muted">Nobody is about to expire.</p>{% endif %}
+<table>{% for m in expiring %}<tr><td><a href="/members/{{m.id}}">{{m.name}}</a></td><td class="right"><span class="tag warn">{{m.end_date|dt}}</span></td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Live activity</h2><table>{% for a in act %}<tr><td class="small">{{a.text}}<div class="muted small">{{a.ts|dt}}</div></td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Club news</h2>{% for n in news %}<p><b>{{n.title}}</b><br><span class="muted small">{{n.body}}</span></p>{% endfor %}<a href="/announcements">All news</a></div></div>
+{% endblock %}

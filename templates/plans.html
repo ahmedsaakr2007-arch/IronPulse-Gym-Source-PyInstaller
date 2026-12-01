@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Plans{% endblock %}{% block body %}<h1>Membership plans</h1><p class="muted">Recurring, punch cards, drop-ins and free trials.</p>
+<div class="grid g3">{% for p in rows %}<div class="card" style="border-top:5px solid {{p.color}};{{'opacity:.6' if not p.active}}"><span class="tag gold">{{p.kind}}</span><h2 style="margin-top:.5rem">{{p.name}}</h2><div class="big">{{p.price|money}}</div>
+<p class="muted">{{p.description}}</p><p>{{p.duration_days}} days{% if p.visits %} · {{p.visits}} visits{% endif %} · <b>{{p.n}}</b> active members</p>
+<form method="post" action="/plans/{{p.id}}/toggle"><button class="ghost sm">{{ 'Retire plan' if p.active else 'Reactivate' }}</button></form></div>{% endfor %}</div>
+<form method="post" class="card"><h2>Add a plan</h2><div class="f"><div><label>Name</label><input name="name" required></div><div><label>Type</label><select name="kind"><option>recurring</option><option>punchcard</option><option>dropin</option><option>trial</option></select></div>
+<div><label>Price EGP</label><input name="price" type="number" step="0.01" min="0" required></div><div><label>Valid days</label><input name="duration" type="number" min="1" required></div><div><label>Visits (punch card)</label><input name="visits" type="number" min="1"></div>
+<div><label>Description</label><input name="description"></div></div><button style="margin-top:.8rem">Add plan</button></form>{% endblock %}

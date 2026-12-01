@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Classes{% endblock %}{% block body %}
+<div class="top"><div><h1>Class schedule</h1><div class="muted">Week of {{monday.isoformat()|dt}}</div></div><div class="row pill-nav"><a href="?week={{prev}}">← Prev</a><a href="?">This week</a><a href="?week={{nxt}}">Next →</a>{% if session.get('trainer_id') %}<a class="{{'on' if mine}}" href="?mine=1">My classes</a>{% endif %}</div></div>
+<div class="week">{% for day, items in days %}<div class="day {{'today' if day.isoformat()==today}}"><h4>{{day.strftime('%A %d %b')}}</h4>
+{% for it in items %}<a class="cls {{'x' if it.s.cancelled}}" style="border-left-color:{{it.s.color}}" href="/sessions/{{it.s.id}}"><b>{{it.s.start|hm}} {{it.s.cname}}</b><span>{{it.s.tname}} · {{it.n}}/{{it.s.capacity}}{% if it.n>=it.s.capacity %} · FULL{% endif %}</span></a>{% endfor %}</div>{% endfor %}</div>
+{% if role in ('owner','manager','frontdesk') %}<form method="post" action="/sessions/new" class="card" style="margin-top:1rem"><h2>Schedule a class</h2><div class="f">
+<div><label>Class</label><select name="class_type_id">{% for c in ctypes %}<option value="{{c.id}}">{{c.name}}</option>{% endfor %}</select></div>
+<div><label>Coach</label><select name="trainer_id">{% for t in trainers %}<option value="{{t.id}}">{{t.name}}</option>{% endfor %}</select></div>
+<div><label>Date</label><input type="date" name="date" value="{{today}}" required></div><div><label>Time</label><input type="time" name="time" value="18:00" required></div>
+<div><label>Room</label><input name="room" value="Studio A"></div><div><label>Repeat weekly (times)</label><input name="repeat" type="number" min="1" max="12" value="1"></div></div><button style="margin-top:.8rem">Add to schedule</button></form>{% endif %}{% endblock %}

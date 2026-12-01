@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Trainers{% endblock %}{% block body %}<div class="top"><div><h1>Trainers and payroll</h1><div class="muted">Pay = classes taught x class rate + personal sessions x PT rate</div></div><form class="row"><input type="month" name="month" value="{{month}}" aria-label="Month"><button>Show</button></form></div>
+<div class="grid g3">{% for p in pay %}<div class="card" style="border-top:5px solid {{p.trainer.color}}"><h2>{{p.trainer.name}}</h2><div class="muted">{{p.trainer.specialty}}</div><p class="small">{{p.trainer.bio}}</p>
+<table><tr><td>Classes taught</td><td class="right">{{p.classes}} × {{p.trainer.class_rate|money}}</td></tr><tr><td>PT sessions</td><td class="right">{{p.pts}} × {{p.trainer.pt_rate|money}}</td></tr><tr><td><b>Pay for {{month}}</b></td><td class="right"><b>{{p.pay|money}}</b></td></tr></table></div>{% endfor %}</div>
+<div class="card"><h2>Total payroll: {{total|money}}</h2></div>{% endblock %}

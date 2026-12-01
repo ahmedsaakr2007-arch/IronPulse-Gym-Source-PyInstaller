@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}{{s.cname}}{% endblock %}{% block body %}
+<div class="top"><div><h1><span class="dot" style="background:{{s.color}}"></span>{{s.cname}}</h1><div class="muted">{{s.start|dt}} · {{s.tname}} · {{s.room}}</div><p>{{s.description}}</p></div>
+<div><div class="big">{{n}}/{{s.capacity}}</div><div class="bar"><i style="width:{{ [100, 100*n/s.capacity]|min }}%"></i></div>{% if s.cancelled %}<span class="tag bad">Cancelled</span>{% endif %}</div></div>
+<div class="card tw"><h2>Roster</h2><table><tr><th>Member</th><th>Status</th><th class="right">Actions</th></tr>
+{% for r in roster %}<tr><td><a href="/members/{{r.member_id}}">{{r.name}}</a> <span class="muted small">{{r.code}}</span></td><td><span class="tag {{'ok' if r.status in ('booked','attended') else 'warn'}}">{{r.status}}</span></td>
+<td class="right"><form method="post" class="row" style="justify-content:flex-end"><input type="hidden" name="member_id" value="{{r.member_id}}">
+{% if r.status=='booked' %}<button name="action" value="attend" class="sm">Mark attended</button><button name="action" value="noshow" class="sm ghost">No-show</button>{% endif %}
+{% if r.status in ('booked','waitlist') %}<button name="action" value="cancel_booking" class="sm danger">Cancel</button>{% endif %}</form></td></tr>{% endfor %}</table></div>
+{% if not s.cancelled and not past %}<div class="grid g2"><form method="post" class="card"><h2>Add a member</h2><input type="hidden" name="action" value="book"><div class="row"><select name="member_id" class="grow" aria-label="Member">{% for e in eligible %}<option value="{{e.id}}">{{e.name}} ({{e.code}})</option>{% endfor %}</select><button>Book</button></div><p class="small muted">When the class is full the member joins the waitlist and moves up automatically after a cancellation.</p></form>
+<form method="post" class="card"><h2>Cancel the whole class</h2><input type="hidden" name="action" value="cancel_class"><button class="danger" data-confirm="Cancel this class for everyone?">Cancel class</button></form></div>{% endif %}{% endblock %}

@@ -1,0 +1,12 @@
+{% macro bars(vals, labels, color='#facc15', w=520, h=170, fmt='{:,.0f}') %}
+{% set mx = (vals|max) or 1 %}
+<svg viewBox="0 0 {{w}} {{h}}" width="100%" role="img" aria-label="bar chart">
+{% set n = vals|length %}{% set bw = (w - 20) / n %}
+{% for v in vals %}{% set bh = (h - 44) * v / mx %}
+<rect x="{{ 10 + loop.index0 * bw + bw*0.15 }}" y="{{ h - 24 - bh }}" width="{{ bw*0.7 }}" height="{{ bh }}" rx="4" fill="{{color}}"/>
+<text x="{{ 10 + loop.index0 * bw + bw/2 }}" y="{{ h - 28 - bh }}" fill="#f8f8f6" font-size="11" text-anchor="middle">{{ fmt.format(v) }}</text>
+<text x="{{ 10 + loop.index0 * bw + bw/2 }}" y="{{ h - 6 }}" fill="#d0d0d4" font-size="11" text-anchor="middle">{{ labels[loop.index0] }}</text>
+{% endfor %}</svg>
+{% endmacro %}
+{% macro initials(name) %}{{ (name.split()[0][0] ~ (name.split()[1][0] if name.split()|length > 1 else ''))|upper }}{% endmacro %}
+{% macro flashes() %}{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, m in msgs %}<div class="flash {{c}}" role="status">{{m}}</div>{% endfor %}{% endwith %}{% endmacro %}

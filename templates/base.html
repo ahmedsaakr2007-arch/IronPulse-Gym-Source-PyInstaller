@@ -1,0 +1,7 @@
+{% from "_m.html" import flashes %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}IronPulse{% endblock %} · IronPulse Gym</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<aside><a class="brand" href="/"><b>IP</b> IronPulse</a>
+{% for key, label, href in nav %}<a class="nav {{ 'on' if request.path == href or (href != '/' and request.path.startswith(href)) }}" href="{{href}}">{{label}}</a>{% endfor %}
+<a class="nav" href="/portal" target="_blank">Member portal ↗</a>
+<div class="user small"><b>{{me}}</b><br><span class="muted">{{role|capitalize}}</span><br><a href="/logout">Sign out</a></div></aside>
+<main>{{ flashes() }}{% block body %}{% endblock %}</main><script src="{{ url_for('static', filename='app.js') }}"></script></body></html>
