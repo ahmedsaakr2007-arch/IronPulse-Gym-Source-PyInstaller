@@ -67,3 +67,9 @@ html[dir=rtl] aside{border-right:0;border-left:1px solid var(--line)}
 html[dir=rtl] th,html[dir=rtl] td{text-align:right}html[dir=rtl] .right{text-align:left}
 html[dir=rtl] input,html[dir=rtl] select,html[dir=rtl] textarea{text-align:right}
 html[dir=rtl] input[type=password],html[dir=rtl] input[name=email]{direction:ltr;text-align:left}
+
+/* member portal: the month of visits */
+.monthgrid { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 26px; align-content: start; gap: 4px; margin-top: 10px; }
+.monthgrid .day { text-align: center; font-size: 11px; padding: 5px 0; border-radius: 4px; background: #1a1a1a; color: #6f6f6f; min-height: 0; border: 0; }
+.monthgrid .day.on { background: #d4af37; color: #111; font-weight: 700; }
+.monthgrid .day.today { outline: 1px solid #d4af37; }

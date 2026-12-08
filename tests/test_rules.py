@@ -153,3 +153,19 @@ def test_arabic_and_login():
     cl2 = gym_app.app.test_client()
     cl2.set_cookie("lang", "ar")
     assert "دخول الموظفين" in cl2.get("/login").get_data(as_text=True)
+
+
+def test_next_class_and_month_visits(con):
+    m = db.q(con, "SELECT * FROM members ORDER BY id LIMIT 1")[0]
+    s = db.q(con, "SELECT * FROM sessions WHERE start >= ? AND cancelled = 0 ORDER BY start LIMIT 1", (db.now().isoformat(timespec="minutes"),))[0]
+    con.execute("INSERT INTO bookings(session_id, member_id, status, created) VALUES (?,?, 'booked', ?)", (s["id"], m["id"], db.now().isoformat(timespec="minutes")))
+    con.commit()
+    nx = db.next_class(con, m["id"])
+    assert nx is not None and nx["id"] == s["id"]
+    month = db.today()[:7]
+    for hour in ("08:00", "18:00"):
+        con.execute("INSERT INTO checkins(member_id, ts, method, result) VALUES (?,?, 'desk', 'ok')", (m["id"], db.today() + "T" + hour))
+    con.commit()
+    rows = db.month_visits(con, m["id"], month)
+    assert sum(r["n"] for r in rows) >= 2
+    assert all(r["d"].startswith(month) for r in rows)
