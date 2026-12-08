@@ -96,6 +96,20 @@ def membership_state(m: sqlite3.Row, on: Optional[str] = None) -> tuple[bool, st
     return True, "OK"
 
 
+def next_class(con: sqlite3.Connection, member_id: int) -> Optional[sqlite3.Row]:
+    """The member's next booked class that has not started yet."""
+    return one(con, """SELECT s.*, c.name cname, c.color, tr.name tname FROM bookings b JOIN sessions s ON s.id = b.session_id
+                       JOIN class_types c ON c.id = s.class_type_id LEFT JOIN trainers tr ON tr.id = s.trainer_id
+                       WHERE b.member_id = ? AND b.status = 'booked' AND s.cancelled = 0 AND s.start >= ?
+                       ORDER BY s.start LIMIT 1""", (member_id, now().isoformat(timespec="minutes")))
+
+
+def month_visits(con: sqlite3.Connection, member_id: int, month: str) -> list[sqlite3.Row]:
+    """The days of one month the member checked in, with the count for each day. month is YYYY-MM."""
+    return q(con, """SELECT substr(ts, 1, 10) AS d, COUNT(*) AS n FROM checkins
+                     WHERE member_id = ? AND result = 'ok' AND substr(ts, 1, 7) = ? GROUP BY d ORDER BY d""", (member_id, month))
+
+
 def check_in(con: sqlite3.Connection, member_id: int, method: str = "desk") -> tuple[bool, str]:
     m = one(con, "SELECT * FROM members WHERE id=?", (member_id,))
     if m is None:

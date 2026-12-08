@@ -28,6 +28,24 @@ import sys
 import tempfile
 import threading
 import webbrowser
+
+def _keep_output():
+    """A --windowed build has no console: send prints and tracebacks to a log file."""
+    if sys.stdout is not None and sys.stderr is not None:
+        return None
+    base = os.path.dirname(os.path.abspath(sys.executable)) if getattr(sys, "frozen", False) else os.getcwd()
+    try:
+        f = open(os.path.join(base, "ironpulse.log"), "a", buffering=1, encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    if sys.stdout is None:
+        sys.stdout = f
+    if sys.stderr is None:
+        sys.stderr = f
+    return f
+
+
+LOG_FILE = _keep_output()
 from typing import Any, Callable
 
 ServerFactory = Callable[[int], Any]

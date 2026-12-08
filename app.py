@@ -685,7 +685,14 @@ def portal() -> Any:
                     (db.now().isoformat(timespec="minutes"), (db.now() + timedelta(days=7)).isoformat(timespec="minutes")))
     mine = {b["session_id"]: b["status"] for b in db.q(con, "SELECT * FROM bookings WHERE member_id=? AND status IN ('booked','waitlist')", (mid,))}
     items = [{"s": s, "n": db.booked_count(con, s["id"]), "mine": mine.get(s["id"])} for s in upcoming]
-    return render_template("portal.html", m=m, ok=ok, reason=reason, items=items, bal=db.member_balance(con, mid),
+    month = db.today()[:7]
+    marked = {r["d"][-2:]: r["n"] for r in db.month_visits(con, mid, month)}
+    y, mo = int(month[:4]), int(month[5:])
+    days = (date(y + (1 if mo == 12 else 0), 1 if mo == 12 else mo + 1, 1) - date(y, mo, 1)).days
+    month_days = [{"d": f"{i:02d}", "n": marked.get(f"{i:02d}", 0), "today": db.today() == f"{month}-{i:02d}"} for i in range(1, days + 1)]
+    return render_template("portal.html", m=m, ok=ok, reason=reason, items=items, nxt=db.next_class(con, mid),
+                           month_label=date(y, mo, 1).strftime("%B %Y"), month_days=month_days, month_count=sum(marked.values()),
+                           bal=db.member_balance(con, mid),
                            invoices=db.q(con, "SELECT * FROM invoices WHERE member_id=? ORDER BY issued DESC LIMIT 6", (mid,)),
                            news=db.q(con, "SELECT * FROM announcements ORDER BY created DESC, id DESC LIMIT 3"),
                            visits=db.q(con, "SELECT * FROM checkins WHERE member_id=? AND result='ok' ORDER BY ts DESC LIMIT 6", (mid,)))
