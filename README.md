@@ -98,3 +98,7 @@ executable:
 
 See `CHANGES.md`. The member portal gained a **Next class** card and a **My
 month** card, and the README gained the screenshots and the build section above.
+
+## Licence
+
+MIT, in [LICENSE](LICENSE).
